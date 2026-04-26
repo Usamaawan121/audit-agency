@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | CodeNest Premium Agency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+
+        :root {
+            --bg-dark: #020410;
+            --accent-purple: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.3);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* EXACT HERO VISUAL FROM IMAGE */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .central-glow {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, rgba(2, 4, 16, 0) 70%);
+            z-index: 1;
+            filter: blur(30px);
+        }
+
+        .orbital-line {
+            position: absolute;
+            border: 1.5px solid rgba(99, 102, 241, 0.15);
+            border-radius: 50%;
+            transform: rotateX(70deg);
+            z-index: 2;
+        }
+
+        .line-1 {
+            width: 380px;
+            height: 380px;
+            animation: rotateRing 8s linear infinite;
+        }
+
+        .line-2 {
+            width: 500px;
+            height: 500px;
+            animation: rotateRing 12s linear infinite reverse;
+        }
+
+        @keyframes rotateRing {
+            from {
+                transform: rotateX(70deg) rotate(0deg);
+            }
+
+            to {
+                transform: rotateX(70deg) rotate(360deg);
+            }
+        }
+
+        .tech-icon {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+            animation: bounce 4s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .portfolio-card {
+            background: rgba(30, 41, 59, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+        }
+
+        .portfolio-card:hover {
+            border-color: var(--accent-purple);
+            transform: translateY(-10px) scale(1.02);
+            background: rgba(30, 41, 59, 0.5);
+        }
+
+        .img-container::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(to top, var(--bg-dark), transparent);
+        }
+
+        /* NEW SECTIONS STYLING FROM IMAGE */
+        .stat-card {
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-card:last-child {
+            border: none;
+        }
+
+        .testimonial-card {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+        }
+
+        .cta-gradient {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        }
+
+        /* =========================
+   GLOBAL RESPONSIVE FIX
+========================= */
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Prevent overflow on all devices */
+        body {
+            overflow-x: hidden;
+        }
+
+        /* =========================
+   HERO RESPONSIVE FIX
+========================= */
+
+        @media (max-width: 1024px) {
+            h1 {
+                font-size: 3.5rem !important;
+            }
+
+            .hero-visual {
+                margin-top: 40px;
+            }
+
+            section {
+                text-align: center;
+            }
+        }
+
+        /* Tablet */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem !important;
+                line-height: 1.1;
+            }
+
+            p {
+                font-size: 1rem !important;
+            }
+
+            .flex {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            button {
+                width: auto;
+            }
+
+            /* Portfolio cards */
+            .portfolio-card {
+                margin: auto;
+            }
+
+            /* Stats grid */
+            .grid-cols-2 {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+
+            .grid-cols-4 {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+
+            .grid-cols-5 {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.2rem !important;
+            }
+
+            .text-lg {
+                font-size: 0.95rem !important;
+            }
+
+            .px-10 {
+                padding-left: 1.5rem !important;
+                padding-right: 1.5rem !important;
+            }
+
+            .py-4 {
+                padding-top: 0.9rem !important;
+                padding-bottom: 0.9rem !important;
+            }
+
+            .hero-visual {
+                transform: scale(0.9);
+            }
+
+            .central-glow {
+                width: 300px;
+                height: 300px;
+            }
+
+            .orbital-line.line-2 {
+                width: 350px;
+                height: 350px;
+            }
+
+            /* Testimonials */
+            .testimonial-card {
+                padding: 20px !important;
+            }
+
+            /* CTA section */
+            .cta-gradient {
+                text-align: center;
+            }
+        }
+
+        /* =========================
+   EXTRA SAFETY FOR CARDS
+========================= */
+
+        .portfolio-card img {
+            object-fit: cover;
+        }
+
+        /* Prevent text overflow */
+        h1,
+        h2,
+        h3,
+        p {
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- navbar -->
+
+    <nav class="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center relative z-50">
+        <div class="flex items-center gap-2">
+            <div
+                class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                <i class="fas fa-layer-group text-white"></i>
+            </div>
+            <span class="text-2xl font-extrabold tracking-tighter">CodeNest</span>
+        </div>
+
+        <div class="hidden lg:flex gap-10 text-sm font-semibold text-gray-400">
+            <a href="./index.html" class="hover:text-white transition">Home</a>
+            <a href="./services.html" class="hover:text-white transition">Services</a>
+            <a href="./portfolio.html" class="hover:text-white">Portfolio</a>
+            <a href="./about.html" class="hover:text-white transition">About Us</a>
+            <a href="./contact.html" class="hover:text-white transition">Contact</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <a href="./contact.html" class="bg-indigo-600 px-8 py-3 rounded-xl text-sm font-bold mt-2 inline-block">
+                Let's Talk <i class="fas fa-paper-plane ml-2"></i>
+            </a>
+
+            <button id="mobile-menu-btn" class="lg:hidden text-2xl text-white focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu"
+            class="hidden absolute top-20 left-6 right-6 bg-slate-900/fb border border-white/10 rounded-2xl p-6 flex flex-col gap-4 text-center z-50 lg:hidden backdrop-blur-xl shadow-2xl">
+            <a href="./index.html" class="text-gray-400 hover:text-white py-2 border-b border-white/5">Home</a>
+            <a href="./services.html" class="text-gray-400 hover:text-white py-2 border-b border-white/5">Services</a>
+            <a href="./portfolio.html" class="hover:text-white">Portfolio</a>
+            <a href="./about.html" class="text-gray-400 hover:text-white py-2 border-b border-white/5">About Us</a>
+            <a href="./contact.html" class="text-gray-400 hover:text-white py-2">Contact</a>
+            <a href="./contact.html" class="bg-indigo-600 px-8 py-3 rounded-xl text-sm font-bold mt-2 inline-block">
+                Let's Talk <i class="fas fa-paper-plane ml-2"></i>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = btn.querySelector('i');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+
+            // Icon change effect (Hamburger to X)
+            if (menu.classList.contains('hidden')) {
+                icon.classList.replace('fa-times', 'fa-bars');
+            } else {
+                icon.classList.replace('fa-bars', 'fa-times');
+            }
+        });
+
+        // Close menu when clicking outside
+        window.addEventListener('click', (e) => {
+            if (!btn.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.add('hidden');
+                icon.classList.replace('fa-times', 'fa-bars');
+            }
+        });
+    </script>
+
+
+    <!-- hero -->
+
+    <section class="hero" id="hero">
+        <div class="hero-overlay"></div>
+
+        <!-- floating glow blobs -->
+        <div class="hero-glow glow-1"></div>
+        <div class="hero-glow glow-2"></div>
+
+        <!-- <div class="hero-content">
+
+                    <div class="badge">
+                        <i class="fas fa-shield-halved"></i>
+                        Top Rated Plus Agency on Upwork
+                    </div> -->
+
+        <h1>
+            We Build, Manage & Grow<br>
+            <span>Digital Businesses</span><br>
+            That Scale Globally.
+        </h1>
+
+        <!-- <p>
+                        CodeNest is your all-in-one digital partner for development,
+                        eCommerce, marketing and growth solutions.
+                    </p>
+
+                    <div class="hero-btns">
+                        <a href="#" class="btn-consult">
+                            Get Free Consultation <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                        <a href="#" class="btn-view">
+                            View Our Work <i class="fas fa-play-circle"></i>
+                        </a>
+                </div> -->
+
+        <!-- scroll indicator -->
+        <div class="scroll-down">
+            <span></span>
+        </div>
+
+        </div>
+    </section>
+
+    <!-- stats-grid -->
+
+    <div class="stats-grid">
+        <div class="stat-card"><i class="fas fa-user-group"></i>
+            <h2>100+</h2>
+            <p>Happy Clients</p>
+        </div>
+
+        <div class="stat-card"><i class="fas fa-briefcase"></i>
+            <h2>250+</h2>
+            <p>Projects Completed</p>
+        </div>
+        <div class="stat-card"><i class="fas fa-earth-americas"></i>
+            <h2>50+</h2>
+            <p>Countries Served</p>
+        </div>
+
+    </div>
+
+
+    <!-- services -->
+
+    <section class="services">
+        <span class="section-tag">Our Services</span>
+        <h2>End-to-End Solutions to Grow Your Business</h2>
+        <p class="services-sub">From development to marketing, we offer everything you need to build, manage and
+            scale your online business.</p>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="s-icon" style="background:rgba(37,99,235,0.1); color:#3b82f6;"><i class="fas fa-code"></i>
+                </div>
+                <h3>Web Development</h3>
+                <ul>
+                    <li>Custom Websites</li>
+                    <li>Frontend & Backend</li>
+                    <li>Web Applications</li>
+                    <li>API Development</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="s-icon" style="background:rgba(168,85,247,0.1); color:#a855f7;"><i
+                        class="fas fa-mobile-alt"></i></div>
+                <h3>App Development</h3>
+                <ul>
+                    <li>iOS & Android Apps</li>
+                    <li>Cross-Platform Apps</li>
+                    <li>UI/UX Design</li>
+                    <li>App Maintenance</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="s-icon" style="background:rgba(34,197,94,0.1); color:#22c55e;"><i
+                        class="fas fa-shopping-bag"></i></div>
+                <h3>eCommerce Solutions</h3>
+                <ul>
+                    <li>Shopify Development</li>
+                    <li>Store Customization</li>
+                    <li>Theme Development</li>
+                    <li>Speed & CRO</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="s-icon" style="background:rgba(234,179,8,0.1); color:#eab308;"><i class="fas fa-store"></i>
+                </div>
+                <h3>Marketplace Management</h3>
+                <ul>
+                    <li>Amazon Listing</li>
+                    <li>Amazon SEO</li>
+                    <li>eBay Listing</li>
+                    <li>Store Management</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="s-icon" style="background:rgba(37,99,235,0.1); color:#3b82f6;"><i
+                        class="fas fa-chart-line"></i></div>
+                <h3>Digital Marketing</h3>
+                <ul>
+                    <li>Social Media Marketing</li>
+                    <li>Paid Ads (FB, Google)</li>
+                    <li>Email Marketing</li>
+                    <li>Sales Funnel</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="s-icon" style="background:rgba(168,85,247,0.1); color:#a855f7;"><i
+                        class="fas fa-paint-brush"></i></div>
+                <h3>Design & Branding</h3>
+                <ul>
+                    <li>UI/UX Design</li>
+                    <li>Website & App Design</li>
+                    <li>Brand Identity</li>
+                    <li>Graphics & Visuals</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="s-icon" style="background:rgba(34,197,94,0.1); color:#22c55e;"><i class="fas fa-search"></i>
+                </div>
+                <h3>SEO Services</h3>
+                <ul>
+                    <li>Technical SEO</li>
+                    <li>On-Page & Off-Page</li>
+                    <li>eCommerce SEO</li>
+                    <li>Speed Optimization</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="s-icon" style="background:rgba(236,72,153,0.1); color:#ec4899;">
+                    <i class="fas fa-pen-nib"></i>
+                </div>
+                <h3>Graphic Designing</h3>
+                <ul>
+                    <li>Social Media Posts Design</li>
+                    <li>Logos & Brand Identity</li>
+                    <li>Banners & Marketing Ads</li>
+                    <li>UI Graphics & Illustrations</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="s-icon" style="background:rgba(234,179,8,0.1); color:#eab308;"><i
+                        class="fas fa-briefcase"></i></div>
+                <h3>Business Growth</h3>
+                <ul>
+                    <li>Business Strategy</li>
+                    <li>Product Management</li>
+                    <li>Market Research</li>
+                    <li>Growth & Scaling</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- cta-box -->
+
+    <div class="cta-box">
+
+        <div class="cta-glow"></div>
+
+        <!-- LEFT SIDE -->
+        <div class="cta-content">
+            <h2>
+                Let's Build Something<br>
+                <span>Amazing</span> Together!
+            </h2>
+
+            <p>
+                Whether you're a startup or a brand, we're here to scale you.
+            </p>
+
+            <button class="btn-consult cta-btn">
+                Get Started Today <i class="fas fa-rocket"></i>
+            </button>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="cta-image">
+            <img src="https://png.pngtree.com/png-clipart/20241117/original/pngtree-cartoon-rocket-ship-clipart-illustration-flying-in-space-png-image_17165822.png"
+                alt="Rocket">
+        </div>
+
+    </div>
+
+    <!-- tech-trusted -->
+
+    <div class="tech-trusted-row">
+
+        <!-- TECHNOLOGIES -->
+        <div class="bottom-card tech-card">
+            <span class="card-label">Technologies We Use</span>
+
+            <div class="tech-marquee">
+                <div class="tech-track">
+                    <i class="fab fa-html5"></i>
+                    <i class="fab fa-css3-alt"></i>
+                    <i class="fab fa-js"></i>
+                    <i class="fab fa-react"></i>
+                    <i class="fab fa-node-js"></i>
+                    <i class="fab fa-php"></i>
+                    <i class="fab fa-python"></i>
+                    <i class="fab fa-wordpress"></i>
+                    <i class="fab fa-aws"></i>
+
+                    <!-- duplicate for loop effect -->
+                    <i class="fab fa-html5"></i>
+                    <i class="fab fa-css3-alt"></i>
+                    <i class="fab fa-js"></i>
+                    <i class="fab fa-react"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- TRUST -->
+        <div class="bottom-card trust-card">
+            <span class="card-label">Trusted By Clients Worldwide</span>
+
+            <div class="trust-flex">
+
+                <div class="flag" title="USA">
+                    <i class="fas fa-flag-usa"></i>
+                </div>
+
+                <div class="flag" title="Global">
+                    <i class="fas fa-globe"></i>
+                </div>
+
+                <div class="flag" title="Canada">
+                    <i class="fas fa-flag-canada"></i>
+                </div>
+
+                <span class="trust-text">
+                    Trusted Worldwide <b>+ 50 Countries</b>
+                </span>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- foooter -->
+
+    <footer class="footer">
+
+        <!-- BACKGROUND GLOW -->
+        <div class="footer-glow"></div>
+
+        <div class="container footer-grid">
+
+            <!-- BRAND -->
+            <div class="footer-col brand">
+                <div class="logo">
+                    <i class="fas fa-layer-group"></i> CodeNest
+                </div>
+
+                <p>
+                    Your All-in-One Digital Partner for Development, Marketing & Growth.
+                </p>
+
+                <div class="socials">
+                    <i class="fab fa-linkedin"></i>
+                    <i class="fab fa-upwork"></i>
+                    <i class="fab fa-behance"></i>
+                </div>
+            </div>
+
+            <!-- LINKS -->
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="./index.html">Home</a></li>
+                    <li><a href="./services.html">Services</a></li>
+                    <li><a href="./portfolio.html">Portfolio</a></li>
+                    <li><a href="./about.html">About</a></li>
+                </ul>
+            </div>
+
+            <!-- SERVICES -->
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li>Web Dev</li>
+                    <li>Apps</li>
+                    <li>eCommerce</li>
+                    <li>Marketing</li>
+                </ul>
+            </div>
+
+            <!-- SUPPORT -->
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li>Help Center</li>
+                    <li>Contact</li>
+                    <li>Privacy</li>
+                    <li>Refund</li>
+                </ul>
+            </div>
+
+            <!-- NEWSLETTER -->
+            <div class="footer-col">
+                <div class="newsletter-card">
+                    <h4>Stay Updated</h4>
+                    <p>Get latest updates & offers</p>
+
+                    <div class="newsletter">
+                        <input type="email" placeholder="Enter email">
+                        <button>Join</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BOTTOM -->
+        <div class="footer-bottom">
+            <p>© 2024 CodeNest. All Rights Reserved.</p>
+            <p>Made with ❤️ by CodeNest Team</p>
+        </div>
+
+
+
+    </footer>
+
+    <script src="./main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | CodeNest Premium Agency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+
+        :root {
+            --bg-dark: #020410;
+            --accent-purple: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.3);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* EXACT HERO VISUAL FROM IMAGE */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .central-glow {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, rgba(2, 4, 16, 0) 70%);
+            z-index: 1;
+            filter: blur(30px);
+        }
+
+        .orbital-line {
+            position: absolute;
+            border: 1.5px solid rgba(99, 102, 241, 0.15);
+            border-radius: 50%;
+            transform: rotateX(70deg);
+            z-index: 2;
+        }
+
+        .line-1 {
+            width: 380px;
+            height: 380px;
+            animation: rotateRing 8s linear infinite;
+        }
+
+        .line-2 {
+            width: 500px;
+            height: 500px;
+            animation: rotateRing 12s linear infinite reverse;
+        }
+
+        @keyframes rotateRing {
+            from {
+                transform: rotateX(70deg) rotate(0deg);
+            }
+
+            to {
+                transform: rotateX(70deg) rotate(360deg);
+            }
+        }
+
+        .tech-icon {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+            animation: bounce 4s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .portfolio-card {
+            background: rgba(30, 41, 59, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+        }
+
+        .portfolio-card:hover {
+            border-color: var(--accent-purple);
+            transform: translateY(-10px) scale(1.02);
+            background: rgba(30, 41, 59, 0.5);
+        }
+
+        .img-container::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(to top, var(--bg-dark), transparent);
+        }
+
+        /* NEW SECTIONS STYLING FROM IMAGE */
+        .stat-card {
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-card:last-child {
+            border: none;
+        }
+
+        .testimonial-card {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+        }
+
+        .cta-gradient {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        }
+
+        /* =========================
+   GLOBAL RESPONSIVE FIX
+========================= */
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Prevent overflow on all devices */
+        body {
+            overflow-x: hidden;
+        }
+
+        /* =========================
+   HERO RESPONSIVE FIX
+========================= */
+
+        @media (max-width: 1024px) {
+            h1 {
+                font-size: 3.5rem !important;
+            }
+
+            .hero-visual {
+                margin-top: 40px;
+            }
+
+            section {
+                text-align: center;
+            }
+        }
+
+        /* Tablet */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem !important;
+                line-height: 1.1;
+            }
+
+            p {
+                font-size: 1rem !important;
+            }
+
+            .flex {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            button {
+                width: auto;
+            }
+
+            /* Portfolio cards */
+            .portfolio-card {
+                margin: auto;
+            }
+
+            /* Stats grid */
+            .grid-cols-2 {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+
+            .grid-cols-4 {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+
+            .grid-cols-5 {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.2rem !important;
+            }
+
+            .text-lg {
+                font-size: 0.95rem !important;
+            }
+
+            .px-10 {
+                padding-left: 1.5rem !important;
+                padding-right: 1.5rem !important;
+            }
+
+            .py-4 {
+                padding-top: 0.9rem !important;
+                padding-bottom: 0.9rem !important;
+            }
+
+            .hero-visual {
+                transform: scale(0.9);
+            }
+
+            .central-glow {
+                width: 300px;
+                height: 300px;
+            }
+
+            .orbital-line.line-2 {
+                width: 350px;
+                height: 350px;
+            }
+
+            /* Testimonials */
+            .testimonial-card {
+                padding: 20px !important;
+            }
+
+            /* CTA section */
+            .cta-gradient {
+                text-align: center;
+            }
+        }
+
+        /* =========================
+   EXTRA SAFETY FOR CARDS
+========================= */
+
+        .portfolio-card img {
+            object-fit: cover;
+        }
+
+        /* Prevent text overflow */
+        h1,
+        h2,
+        h3,
+        p {
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center relative z-50">
+        <div class="flex items-center gap-2">
+            <div
+                class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                <i class="fas fa-layer-group text-white"></i>
+            </div>
+            <span class="text-2xl font-extrabold tracking-tighter">CodeNest</span>
+        </div>
+
+        <div class="hidden lg:flex gap-10 text-sm font-semibold text-gray-400">
+            <a href="./index.html" class="hover:text-white transition">Home</a>
+            <a href="./services.html" class="hover:text-white transition">Services</a>
+            <a href="./portfolio.html" class="hover:text-white">Portfolio</a>
+            <a href="./about.html" class="hover:text-white transition">About Us</a>
+            <a href="./contact.html" class="hover:text-white transition">Contact</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <a href="./contact.html" class="bg-indigo-600 px-8 py-3 rounded-xl text-sm font-bold mt-2 inline-block">
+                Let's Talk <i class="fas fa-paper-plane ml-2"></i>
+            </a>
+
+            <button id="mobile-menu-btn" class="lg:hidden text-2xl text-white focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu"
+            class="hidden absolute top-20 left-6 right-6 bg-slate-900/fb border border-white/10 rounded-2xl p-6 flex flex-col gap-4 text-center z-50 lg:hidden backdrop-blur-xl shadow-2xl">
+            <a href="./index.html" class="text-gray-400 hover:text-white py-2 border-b border-white/5">Home</a>
+            <a href="./services.html" class="text-gray-400 hover:text-white py-2 border-b border-white/5">Services</a>
+            <a href="./portfolio.html" class="hover:text-white">Portfolio</a>
+            <a href="./about.html" class="text-gray-400 hover:text-white py-2 border-b border-white/5">About Us</a>
+            <a href="./contact.html" class="text-gray-400 hover:text-white py-2">Contact</a>
+            <a href="./contact.html" class="bg-indigo-600 px-8 py-3 rounded-xl text-sm font-bold mt-2 inline-block">
+                Let's Talk <i class="fas fa-paper-plane ml-2"></i>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = btn.querySelector('i');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+
+            // Icon change effect (Hamburger to X)
+            if (menu.classList.contains('hidden')) {
+                icon.classList.replace('fa-times', 'fa-bars');
+            } else {
+                icon.classList.replace('fa-bars', 'fa-times');
+            }
+        });
+
+        // Close menu when clicking outside
+        window.addEventListener('click', (e) => {
+            if (!btn.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.add('hidden');
+                icon.classList.replace('fa-times', 'fa-bars');
+            }
+        });
+    </script>
+
+    <!-- hero -->
+
+    <section class="max-w-7xl mx-auto px-6 py-20 flex flex-col lg:flex-row items-center gap-12">
+        <div class="lg:w-1/2">
+            <div
+                class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 px-4 py-2 rounded-lg mb-8">
+                <i class="fas fa-shield-alt text-emerald-500 text-xs"></i>
+                <span class="text-emerald-500 text-[10px] font-bold uppercase tracking-widest">Top Rated Plus Agency on
+                    Upwork</span>
+            </div>
+            <h1 class="text-6xl lg:text-[85px] font-extrabold leading-[0.9] mb-8">
+                Our Portfolio, <br> Your Next <span class="text-indigo-500">Inspiration</span>
+            </h1>
+            <p class="text-gray-400 text-lg mb-10 max-w-xl leading-relaxed">
+                Explore our successfully delivered projects across different industries. We build digital solutions that
+                drive growth, engagement and long-term success.
+            </p>
+            <div class="flex items-center gap-5">
+                <button
+                    class="bg-indigo-600 px-10 py-4 rounded-2xl font-bold flex items-center gap-3 hover:bg-indigo-700 transition shadow-xl shadow-indigo-500/30">
+                    Start Your Project <i class="fas fa-arrow-right"></i>
+                </button>
+                <button
+                    class="bg-slate-900 border border-white/10 px-10 py-4 rounded-2xl font-bold flex items-center gap-3 hover:bg-slate-800 transition">
+                    View All Projects <i class="fas fa-play-circle text-gray-500"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="lg:w-1/2 hero-visual">
+            <div class="central-glow"></div>
+            <div class="orbital-line line-1"></div>
+            <div class="orbital-line line-2"></div>
+            <div class="relative z-10 transform rotate-[-5deg] scale-105">
+                <div class="bg-slate-800 p-2.5 rounded-3xl border border-white/10 shadow-[0_40px_80px_rgba(0,0,0,0.8)]">
+                    <img src="https://imgcdn.stablediffusionweb.com/2024/3/28/e454ec18-3b00-42de-92e4-06f1072f392a.jpg"
+                        class="rounded-2xl w-full" alt="Main Portfolio">
+                </div>
+            </div>
+            <div class="tech-icon -top-5 -left-5"><i class="fas fa-code text-blue-400"></i></div>
+            <div class="tech-icon top-1/2 -right-10"><i class="fas fa-shopping-cart text-purple-400"></i></div>
+            <div class="tech-icon bottom-0 left-10"><i class="fas fa-mobile-alt text-emerald-400"></i></div>
+            <div class="tech-icon top-10 right-10"><i class="fas fa-globe text-pink-400"></i></div>
+        </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-6 py-24">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <script>
+                const data = [
+                    { t: "SaaS Dashboard Platform", c: "Web Development", i: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500" },
+                    { t: "Fintech Mobile App", c: "Mobile App", i: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=500" },
+                    { t: "Shopify eCommerce Store", c: "eCommerce", i: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500" },
+                    { t: "Amazon Brand Growth", c: "Marketplace", i: "https://images.unsplash.com/photo-1522204523234-8729aa6e3d5f?w=500" },
+                    { t: "SEO Campaign Success", c: "Marketing", i: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500" },
+                    { t: "Brand Identity Design", c: "Branding", i: "https://images.unsplash.com/photo-1523726491678-bf852e717f6a?w=500" },
+                    { t: "Real Estate Website", c: "Real Estate", i: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=500" },
+                    { t: "Healthcare Mobile App", c: "HealthTech", i: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=500" }
+                ];
+                document.write(data.map(p => `
+                    <div class="portfolio-card group">
+                        <div class="h-56 overflow-hidden relative img-container">
+                            <img src="${p.i}" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        </div>
+                        <div class="p-6">
+                            <span class="text-[10px] font-bold text-indigo-400 px-3 py-1 bg-indigo-500/10 rounded-full uppercase tracking-widest">${p.c}</span>
+                            <h3 class="text-lg font-bold mt-4 mb-5 group-hover:text-indigo-400 transition">${p.t}</h3>
+                            <a href="#" class="text-xs font-bold text-gray-500 flex items-center gap-2 group-hover:text-white">
+                                View Case Study <i class="fas fa-arrow-right group-hover:translate-x-2 transition"></i>
+                            </a>
+                        </div>
+                    </div>
+                `).join(''));
+            </script>
+        </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-6 py-20 border-t border-white/5">
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-8 text-center">
+            <div class="stat-card">
+                <i class="fas fa-briefcase text-indigo-500 text-2xl mb-4"></i>
+                <div class="text-3xl font-extrabold">250+</div>
+                <p class="text-gray-500 text-sm mt-2 font-semibold">Projects Completed</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-users text-purple-500 text-2xl mb-4"></i>
+                <div class="text-3xl font-extrabold">100+</div>
+                <p class="text-gray-500 text-sm mt-2 font-semibold">Happy Clients</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-globe text-emerald-500 text-2xl mb-4"></i>
+                <div class="text-3xl font-extrabold">50+</div>
+                <p class="text-gray-500 text-sm mt-2 font-semibold">Countries Served</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-star text-cyan-500 text-2xl mb-4"></i>
+                <div class="text-3xl font-extrabold">5+</div>
+                <p class="text-gray-500 text-sm mt-2 font-semibold">Years of Experience</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-check-circle text-indigo-400 text-2xl mb-4"></i>
+                <div class="text-3xl font-extrabold">100%</div>
+                <p class="text-gray-500 text-sm mt-2 font-semibold">Client Satisfaction</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-6 py-24 text-center">
+        <span class="text-indigo-500 text-xs font-bold uppercase tracking-[0.3em] mb-4 block">Clients Love Our
+            Work</span>
+        <h2 class="text-4xl font-extrabold mb-16">What Our Clients Say</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+            <div class="testimonial-card p-10">
+                <i class="fas fa-quote-left text-indigo-500 text-2xl mb-6 opacity-50"></i>
+                <p class="text-gray-300 leading-relaxed mb-8">"CodeNest delivered an amazing website that exceeded our
+                    expectations. Their team is professional and highly skilled."</p>
+                <div class="flex items-center gap-4">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150"
+                        class="w-12 h-12 rounded-full border border-indigo-500/30 object-cover">
+                    <div>
+                        <div class="font-bold">John Smith</div>
+                        <div class="text-gray-500 text-xs">CEO, TechCorp</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card p-10">
+                <i class="fas fa-quote-left text-indigo-500 text-2xl mb-6 opacity-50"></i>
+                <p class="text-gray-300 leading-relaxed mb-8">"Outstanding work on our mobile app! Great communication
+                    and delivered on time. Highly recommended."</p>
+                <div class="flex items-center gap-4">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150"
+                        class="w-12 h-12 rounded-full border border-indigo-500/30 object-cover">
+                    <div>
+                        <div class="font-bold">Sarah Johnson</div>
+                        <div class="text-gray-500 text-xs">Founder, HealthPlus</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card p-10">
+                <i class="fas fa-quote-left text-indigo-500 text-2xl mb-6 opacity-50"></i>
+                <p class="text-gray-300 leading-relaxed mb-8">"Their marketing strategies helped us increase traffic and
+                    sales significantly. Excellent results!"</p>
+                <div class="flex items-center gap-4">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150"
+                        class="w-12 h-12 rounded-full border border-indigo-500/30 object-cover">
+                    <div>
+                        <div class="font-bold">Michael Brown</div>
+                        <div class="text-gray-500 text-xs">Director, StoreHub</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-6 pb-24">
+        <div
+            class="cta-gradient rounded-[40px] p-12 lg:p-20 relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-10">
+            <div class="z-10 text-center lg:text-left">
+                <h2 class="text-4xl lg:text-5xl font-extrabold mb-6">Ready to Build Your Success Story?</h2>
+                <p class="text-indigo-100 text-lg opacity-90 max-w-xl">Let's create something amazing together and take
+                    your business to the next level.</p>
+            </div>
+            <button
+                class="z-10 bg-white text-indigo-600 px-10 py-5 rounded-2xl font-extrabold shadow-2xl hover:scale-105 transition">
+                Get Free Consultation <i class="fas fa-arrow-right ml-2"></i>
+            </button>
+
+            <img src="https://png.pngtree.com/png-clipart/20241117/original/pngtree-cartoon-rocket-ship-clipart-illustration-flying-in-space-png-image_17165822.png"
+                class="absolute -right-10 -bottom-10 w-[400px] opacity-40 lg:opacity-100 rotate-[-15deg] z-0">
+        </div>
+    </section>
+
+
+    <!-- foooter -->
+
+    <footer class="footer">
+
+        <!-- BACKGROUND GLOW -->
+        <div class="footer-glow"></div>
+
+        <div class="container footer-grid">
+
+            <!-- BRAND -->
+            <div class="footer-col brand">
+                <div class="logo">
+                    <i class="fas fa-layer-group"></i> CodeNest
+                </div>
+
+                <p>
+                    Your All-in-One Digital Partner for Development, Marketing & Growth.
+                </p>
+
+                <div class="socials">
+                    <i class="fab fa-linkedin"></i>
+                    <i class="fab fa-upwork"></i>
+                    <i class="fab fa-behance"></i>
+                </div>
+            </div>
+
+            <!-- LINKS -->
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="./index.html">Home</a></li>
+                    <li><a href="./services.html">Services</a></li>
+                    <li><a href="./portfolio.html">Portfolio</a></li>
+                    <li><a href="./about.html">About</a></li>
+                </ul>
+            </div>
+
+            <!-- SERVICES -->
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li>Web Dev</li>
+                    <li>Apps</li>
+                    <li>eCommerce</li>
+                    <li>Marketing</li>
+                </ul>
+            </div>
+
+            <!-- SUPPORT -->
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li>Help Center</li>
+                    <li>Contact</li>
+                    <li>Privacy</li>
+                    <li>Refund</li>
+                </ul>
+            </div>
+
+            <!-- NEWSLETTER -->
+            <div class="footer-col">
+                <div class="newsletter-card">
+                    <h4>Stay Updated</h4>
+                    <p>Get latest updates & offers</p>
+
+                    <div class="newsletter">
+                        <input type="email" placeholder="Enter email">
+                        <button>Join</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BOTTOM -->
+        <div class="footer-bottom">
+            <p>© 2024 CodeNest. All Rights Reserved.</p>
+            <p>Made with ❤️ by CodeNest Team</p>
+        </div>
+
+
+
+    </footer>
+    <script src="./main.js"></script>
+</body>
+
+</html>
